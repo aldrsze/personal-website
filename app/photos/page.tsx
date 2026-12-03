@@ -1,7 +1,7 @@
 export default function PhotosPage() {
   return (
     <>
-      <p>[Your photos go here]</p>
+      <p> I don't have any photos yet :) </p>
     </>
   );
 }

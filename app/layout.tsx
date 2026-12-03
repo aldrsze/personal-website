@@ -31,10 +31,6 @@ export default function RootLayout({
             <h2>photos</h2>
             <hr />
             <div className="photo-grid">
-              <img src="/assets/profile.jpg" alt="Photo 1" />
-              <img src="/assets/profile.jpg" alt="Photo 2" />
-              <img src="/assets/profile.jpg" alt="Photo 3" />
-              <img src="/assets/profile.jpg" alt="Photo 4" />
             </div>
             <Link href="/photos">see more</Link>
           </aside>
