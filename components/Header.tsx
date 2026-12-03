@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { href: "/projects", label: "projects" },
   { href: "/photos", label: "photos" },
   { href: "/now", label: "now" },
+  { href: "/git-wrapped-2026", label: "git wrapped 2026" },
   { href: "/about", label: "about" },
   { href: "/tech-stack", label: "tech stack" },
   { href: "/hardware", label: "hardware" },
