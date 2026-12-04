@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
+import Sidebar from "@/components/Sidebar";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,18 +18,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <div className="layout">
-          <aside className="sidebar">
-            <figure>
-              <img src="/assets/profile.jpg" alt="Portrait of Aldrin Jariel" />
-              <figcaption>me, 2026</figcaption>
-            </figure>
-
-            <h2>photos</h2>
-            <hr />
-            <div className="photo-grid">
-            </div>
-            <Link href="/photos">see more</Link>
-          </aside>
+          <Sidebar />
 
           <main>
             <Header />
