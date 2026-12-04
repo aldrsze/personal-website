@@ -50,10 +50,11 @@ app/
   tech-stack/          tools and technologies
 components/
   Header.tsx           nav and page title
-  GitHubContrib.tsx    contribution grid with localStorage cache
+  GitHubGraph.tsx      loads the home page contribution graph
 public/
   assets/              profile photo, favicon, icons
   certs/               certificate images
+  js/github-contrib.js contribution graph script (plain JS)
 mdx-components.tsx     shared MDX components
 next.config.mjs        MDX setup and page extensions
 ```

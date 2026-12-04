@@ -1,4 +1,5 @@
 import Link from "next/link";
+import GitHubGraph from "@/components/GitHubGraph";
 
 export default function HomePage() {
   return (
@@ -34,6 +35,10 @@ export default function HomePage() {
           <Link href="/about">about</Link>
         </li>
       </ul>
+
+      <h2>github activity</h2>
+      <hr />
+      <GitHubGraph />
 
       <h2>latest academic writings</h2>
       <hr />

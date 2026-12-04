@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
-import GitHubContrib from "@/components/GitHubContrib";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -23,10 +22,6 @@ export default function RootLayout({
               <img src="/assets/profile.jpg" alt="Portrait of Aldrin Jariel" />
               <figcaption>me, 2026</figcaption>
             </figure>
-
-            <h2>github activity</h2>
-            <hr />
-            <GitHubContrib />
 
             <h2>photos</h2>
             <hr />
