@@ -70,6 +70,22 @@ main {
   nav {
     gap: 0.45rem 0.75rem;
   }
+
+  nav a {
+    padding: 0.2rem 0.4rem;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  nav a:active {
+    color: #eee;
+    background: #0000ff;
+  }
+
+  nav a.active:active {
+    color: #eee;
+    background: #a00;
+  }
 }
 
 a,
@@ -78,7 +94,8 @@ a:visited {
   text-decoration: none;
 }
 
-a:hover {
+a:hover,
+a:focus {
   color:#eee;
   background: #0000ff;
 }
@@ -88,9 +105,10 @@ a.active:visited {
   color: #a00;
 }
 
-a.active:hover {
+a.active:hover,
+a.active:focus {
   color: #eee;
-  background: #0000ff;
+  background: #a00;
 }
 
 h1 {
