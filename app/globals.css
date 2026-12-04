@@ -28,9 +28,14 @@ body {
   grid-column: 2;
 }
 
+main {
+  min-width: 0;
+}
+
 @media (max-width: 640px) {
   body {
     margin: 1rem auto;
+    font-size: 14px;
   }
 
   .layout {
@@ -43,6 +48,10 @@ body {
     order: 2;
   }
 
+  .sidebar.sidebar-subpage {
+    display: none;
+  }
+
   .site-footer {
     grid-column: 1;
     order: 3;
@@ -53,8 +62,13 @@ body {
   }
 
   .post-row {
-    flex-wrap: wrap;
-    gap: 0.25rem;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  nav {
+    gap: 0.45rem 0.75rem;
   }
 }
 
