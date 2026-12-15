@@ -1,41 +1,56 @@
-# personal site
+# aldrsze — personal website
 
-Plain HTML, CSS and JS. No build step, no dependencies, no web fonts.
+A personal portfolio featuring projects, academic writing, photos, hardware, certificates, and GitHub activity. Built with Next.js, React, TypeScript, MDX, and custom CSS.
 
-## run it
+## Run locally
 
-ES modules need http, not `file://`:
+You'll need Node.js and npm.
 
-    python3 -m http.server 8000
+```sh
+npm install
+npm run dev
+```
 
-then open http://localhost:8000
+Open [http://localhost:3000](http://localhost:3000). To create and run a production build:
 
-## structure
+```sh
+npm run build
+npm run start
+```
 
-    index.html            shell: static sidebar nav, <main>, <footer>
-    css/
-      tokens.css          colors, fonts, widths (start here to restyle)
-      base.css            reset, typography, links
-      layout.css          sidebar, phone menu, content column
-      components.css      entries, rows, photos, boxes
-    js/
-      main.js             boot
-      router.js           hash router: swaps <main>, no page refresh
-      routes.js           path -> lazy page module
-      nav.js              active link, phone menu, hover prefetch
-      lib/ui.js           small HTML helpers
-      components/         shared pieces (footer)
-      data/               shared content (site, writings, projects)
-      pages/              one module per page
-    assets/               images
+## Site sections
 
-## content
+| Route | Content |
+| --- | --- |
+| `/` | Introduction, selected projects and writing, GitHub activity |
+| `/projects` | Project index and individual project pages |
+| `/academic-writings` | Writing index and individual papers |
+| `/photos` | Photos page (currently no photos published) |
+| `/git-wrapped-2026` | Git Wrapped |
+| `/tech-stack` | Technologies and tools |
+| `/hardware` | Hardware |
+| `/certificates` | Certificates |
+| `/contact` | Contact links |
 
-Everything is placeholder text in [ brackets ]. Edit `js/data/*` for shared
-content and `js/pages/*` for page-specific content.
+The sidebar adapts to mobile, and the previous/next page links also support the left and right arrow keys.
 
-## add a page
+## Project structure
 
-1. add a link in the `<nav>` in `index.html` (`href="#/my-page"`)
-2. add `'/my-page': () => import('./pages/my-page.js')` to `js/routes.js`
-3. create `js/pages/my-page.js` exporting `render()` that returns an HTML string
+```text
+app/
+  academic-writings/   Writing index and MDX articles
+  projects/            Project index and MDX project pages
+  */page.tsx           Other route pages
+  globals.css          Global styles, layout, and theme tokens
+components/             Shared sidebar, page navigation, and GitHub graph
+lib/data.ts              Site introduction, links, projects, and writing metadata
+public/                  Static assets and certificate images
+```
+
+## Updating the site
+
+- Edit the shared introduction, contact links, project listings, and writing listings in `lib/data.ts`.
+- Edit individual project and academic-writing pages in their respective `.mdx` files under `app/`.
+- Edit other pages in their route's `page.tsx` file.
+- Add or replace static files under `public/`; reference them by their path from the site root.
+- Adjust design tokens and responsive styles in `app/globals.css`. The active theme is selected with the `data-theme` attribute on `<html>` in `app/layout.tsx`; available themes are `espresso`, `kanagawa`, `everforest`, `rose-pine`, and `alabaster`.
