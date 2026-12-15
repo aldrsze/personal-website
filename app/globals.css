@@ -26,6 +26,52 @@
   }
 }
 
+/* switch themes by setting data-theme="..." on <html> in app/layout.tsx */
+[data-theme="kanagawa"] {
+  color-scheme: dark;
+  --bg: #1f1f28;
+  --fg: #dcd7ba;
+  --muted: #727169;
+  --rule: #2a2a37;
+  --accent: #e6c384;
+}
+
+[data-theme="everforest"] {
+  color-scheme: dark;
+  --bg: #272e33;
+  --fg: #d3c6aa;
+  --muted: #859289;
+  --rule: #374145;
+  --accent: #a7c080;
+}
+
+[data-theme="rose-pine"] {
+  color-scheme: dark;
+  --bg: #191724;
+  --fg: #e0def4;
+  --muted: #6e6a86;
+  --rule: #26233a;
+  --accent: #ebbcba;
+}
+
+[data-theme="alabaster"] {
+  color-scheme: light;
+  --bg: #f7f7f7;
+  --fg: #000000;
+  --muted: #777777;
+  --rule: #e0e0e0;
+  --accent: #325cc0;
+}
+
+[data-theme="espresso"] {
+  color-scheme: light;
+  --bg: #f4efe6;
+  --fg: #2b2118;
+  --muted: #7a6a58;
+  --rule: #dfd5c5;
+  --accent: #9c4221;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
