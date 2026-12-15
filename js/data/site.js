@@ -1,16 +1,16 @@
-// Global content. Placeholders only: replace the [ bracketed ] text.
+// Global content.
 // Note: the name also appears in index.html (<title> and the sidebar brand),
 // which is static on purpose so it paints before any JS runs.
 export const site = {
-  name: 'yourname.dev',
-  portrait: '', // e.g. 'assets/portrait.jpg'. Empty shows a placeholder box.
+  name: 'aldrinjariel.dev',
+  portrait: 'public/assets/profile.jpg',
   intro: [
-    '[ one or two sentences introducing yourself ]',
-    '[ what you work on and care about ]',
+    'Welcome to my website :)',
+    "I'm a sophomore BSIT student at Quezon City University and a software developer in Metro Manila, focusing on practical software, clean architecture, and local-first computing.",
   ],
   links: [
-    { label: 'github', href: '#/' },
-    { label: 'linkedin', href: '#/' },
-    { label: 'email', href: '#/' },
+    { label: 'github', href: 'https://github.com/AldrinJariel' },
+    { label: 'linkedin', href: 'https://www.linkedin.com/in/aldrinjariel/' },
+    { label: 'email', href: 'mailto:aldrin@aldrinjariel.dev' },
   ],
 };
