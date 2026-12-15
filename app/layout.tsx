@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import Sidebar from '@/components/Sidebar';
+import PageNav from '@/components/PageNav';
 
 export const metadata: Metadata = {
   title: 'aldrsze',
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="content">
           <main id="main" tabIndex={-1}>
             {children}
+            <PageNav />
           </main>
           <footer id="footer">
             <p>© {new Date().getFullYear()} aldrsze</p>

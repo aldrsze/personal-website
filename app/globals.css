@@ -389,3 +389,24 @@ pre code {
   border: 0;
   padding: 0;
 }
+
+/* prev / next page navigation */
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+
+.page-nav a {
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.page-nav a:hover {
+  color: var(--fg);
+}
