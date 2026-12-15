@@ -9,7 +9,6 @@ export const render = () => `
       ? `<img src="${esc(site.portrait)}" alt="portrait" width="104" height="104" decoding="async">`
       : '<div class="portrait" role="img" aria-label="portrait placeholder"></div>'}
     <div>
-      <h1>${esc(site.name)}</h1>
       ${paragraphs(site.intro)}
     </div>
   </div>
