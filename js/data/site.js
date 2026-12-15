@@ -2,7 +2,7 @@
 // Note: the name also appears in index.html (<title> and the sidebar brand),
 // which is static on purpose so it paints before any JS runs.
 export const site = {
-  name: 'aldrinjariel.dev',
+  name: 'aldrsze',
   portrait: 'public/assets/profile.jpg',
   intro: [
     'Welcome to my website :)',
