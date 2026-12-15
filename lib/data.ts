@@ -48,13 +48,6 @@ export const projects = [
     tags: ['python', 'tkinter', 'groq'],
   },
   {
-    title: 'Java Groq Chatbot',
-    href: '/projects/java-groq-chatbot',
-    meta: '2026',
-    desc: 'A minimal Java console chatbot powered by Groq, built as a small learning project.',
-    tags: ['java', 'groq'],
-  },
-  {
     title: 'Clover E-Commerce',
     href: '/projects/clover-ecommerce',
     meta: '2026',
