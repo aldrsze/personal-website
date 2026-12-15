@@ -21,7 +21,7 @@ export default function Sidebar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sidebar" id="sidebar">
+    <header className={`sidebar${open ? ' nav-open' : ''}`} id="sidebar">
       <div className="bar">
         <button
           className="menu"
