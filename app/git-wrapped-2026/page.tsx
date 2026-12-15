@@ -2,7 +2,7 @@ export default function GitWrapped2026Page() {
   return (
     <>
       <h1>git wrapped 2026</h1>
-      <p>My 2026 GitHub activity summa</p>
+      <p>My 2026 GitHub activity summary.</p>
       <p>
         <a href="https://git-wrapped.com/2026/aldrsze" target="_blank" rel="noopener noreferrer">
           <img
