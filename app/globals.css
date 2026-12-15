@@ -363,3 +363,29 @@ footer p { margin: 0 0 0.4rem; max-width: none; }
     gap: 2px;
   }
 }
+
+/* mdx code blocks & inline code */
+:not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.12em 0.35em;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+pre {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+pre code {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  background: none;
+  border: 0;
+  padding: 0;
+}
