@@ -16,7 +16,6 @@ export const routes = {
   '/projects/trakki': () => import('./pages/projects/trakki.js'),
   '/photos': () => import('./pages/photos.js'),
   '/git-wrapped-2026': () => import('./pages/git-wrapped-2026.js'),
-  '/about': () => import('./pages/about.js'),
   '/tech-stack': () => import('./pages/tech-stack.js'),
   '/hardware': () => import('./pages/hardware.js'),
   '/certificates': () => import('./pages/certificates.js'),
