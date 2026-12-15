@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>yourname.dev</title>
+  <meta name="description" content="[ site description ]">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- fetch the app shell's module graph in parallel instead of as a waterfall -->
+  <link rel="modulepreload" href="js/main.js">
+  <link rel="modulepreload" href="js/router.js">
+  <link rel="modulepreload" href="js/routes.js">
+  <link rel="modulepreload" href="js/nav.js">
+  <link rel="modulepreload" href="js/data/site.js">
+  <link rel="modulepreload" href="js/lib/ui.js">
+  <link rel="modulepreload" href="js/components/footer.js">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">skip to content</a>
+
+  <!-- nav is static HTML so it paints instantly, before any JS runs -->
+  <header class="sidebar" id="sidebar">
+    <div class="bar">
+      <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="open menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line class="l1" x1="4" y1="6" x2="20" y2="6"/>
+          <line class="l2" x1="4" y1="12" x2="20" y2="12"/>
+          <line class="l3" x1="4" y1="18" x2="20" y2="18"/>
+        </svg>
+      </button>
+      <a class="brand" href="#/">yourname.dev</a>
+    </div>
+
+    <nav class="nav" id="nav" aria-label="primary">
+      <ul>
+        <li><a href="#/">home</a></li>
+        <li><a href="#/academic-writings">academic writings</a></li>
+        <li><a href="#/projects">projects</a></li>
+        <li><a href="#/photos">photos</a></li>
+        <li><a href="#/now">now</a></li>
+        <li><a href="#/git-wrapped-2026">git wrapped 2026</a></li>
+        <li><a href="#/about">about</a></li>
+        <li><a href="#/tech-stack">tech stack</a></li>
+        <li><a href="#/hardware">hardware</a></li>
+        <li><a href="#/certificates">certificates</a></li>
+        <li><a href="#/contact">contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="content">
+    <main id="main" tabindex="-1">
+      <noscript>this site needs javascript to load its pages.</noscript>
+    </main>
+    <footer id="footer"></footer>
+  </div>
+</body>
+</html>

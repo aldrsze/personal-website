@@ -1,78 +1,41 @@
-# personal-website
+# personal site
 
-My personal website: a small home for my projects, academic writings, photos, and notes.
+Plain HTML, CSS and JS. No build step, no dependencies, no web fonts.
 
-Live at [aldrinjariel.dev](https://aldrinjariel.dev).
+## run it
 
-## stack
+ES modules need http, not `file://`:
 
-- Next.js 16 (App Router)
-- React 19
-- TypeScript
-- Tailwind CSS 4
-- MDX for long-form pages
-- GitHub contributions graph from `github-contributions-api.jogruber.de`
+    python3 -m http.server 8000
 
-## getting started
-
-Requires Node.js 20 or newer.
-
-```
-npm install
-npm run dev
-```
-
-Open http://localhost:3000.
-
-## scripts
-
-```
-npm run dev     # start dev server
-npm run build   # production build
-npm run start   # serve the production build
-```
+then open http://localhost:8000
 
 ## structure
 
-```
-app/
-  layout.tsx           root layout: sidebar, header, footer
-  page.tsx             home
-  globals.css          site styles
-  about/               about page
-  academic-writings/   writing index and one folder per paper
-  certificates/        certificates page
-  contact/             contact form (Web3Forms)
-  hardware/            hardware page
-  now/                 what I'm doing now
-  photos/              photo gallery
-  projects/            project index and one folder per project
-  tech-stack/          tools and technologies
-components/
-  Header.tsx           nav and page title
-  GitHubGraph.tsx      loads the home page contribution graph
-public/
-  assets/              profile photo, favicon, icons
-  certs/               certificate images
-  js/github-contrib.js contribution graph script (plain JS)
-mdx-components.tsx     shared MDX components
-next.config.mjs        MDX setup and page extensions
-```
+    index.html            shell: static sidebar nav, <main>, <footer>
+    css/
+      tokens.css          colors, fonts, widths (start here to restyle)
+      base.css            reset, typography, links
+      layout.css          sidebar, phone menu, content column
+      components.css      entries, rows, photos, boxes
+    js/
+      main.js             boot
+      router.js           hash router: swaps <main>, no page refresh
+      routes.js           path -> lazy page module
+      nav.js              active link, phone menu, hover prefetch
+      lib/ui.js           small HTML helpers
+      components/         shared pieces (footer)
+      data/               shared content (site, writings, projects)
+      pages/              one module per page
+    assets/               images
 
-## writing pages
+## content
 
-Most content pages are `.mdx`, so they are plain Markdown. To add a new one:
+Everything is placeholder text in [ brackets ]. Edit `js/data/*` for shared
+content and `js/pages/*` for page-specific content.
 
-1. Create a folder under `app/` (for example `app/projects/my-project`).
-2. Add `page.mdx` with the content.
-3. Link to it from the matching index page.
+## add a page
 
-Index pages (`app/projects/page.tsx`, `app/tech-stack/page.tsx`) are `.tsx` because they use lists of links and layout classes.
-
-## contact form
-
-The contact form posts to [Web3Forms](https://web3forms.com). Set `VITE_WEB3FORMS_ACCESS_KEY` in `.env.local` to use your own access key. A fallback key is in `app/contact/page.tsx`.
-
-## deployment
-
-Built for Vercel. Import the repo, then deploy. `npm run build` should pass locally first.
+1. add a link in the `<nav>` in `index.html` (`href="#/my-page"`)
+2. add `'/my-page': () => import('./pages/my-page.js')` to `js/routes.js`
+3. create `js/pages/my-page.js` exporting `render()` that returns an HTML string
