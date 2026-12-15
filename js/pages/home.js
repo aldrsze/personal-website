@@ -3,7 +3,17 @@ import { writings } from '../data/writings.js';
 import { projects } from '../data/projects.js';
 import { esc, paragraphs, section, entries, rows, bullets } from '../lib/ui.js';
 
-export const render = () => `
+export const render = () => {
+  queueMicrotask(() => {
+    const old = document.getElementById('gh-contrib-script');
+    if (old) old.remove();
+    const s = document.createElement('script');
+    s.id = 'gh-contrib-script';
+    s.src = 'public/js/github-contrib.js';
+    document.body.appendChild(s);
+  });
+
+  return `
   <div class="hero">
     ${site.portrait
       ? `<img src="${esc(site.portrait)}" alt="portrait" width="104" height="104" decoding="async">`
@@ -30,5 +40,6 @@ export const render = () => `
   ]))}
   ${section('selected projects', entries(projects.slice(0, 3)))}
   ${section('latest academic writings', entries(writings.slice(0, 3)))}
-  ${section('github activity', '<div class="box">[ activity graph ]</div>')}
+  ${section('github activity', '<div id="gh-graph"></div>')}
 `;
+};
