@@ -249,8 +249,8 @@ footer p { margin: 0 0 0.4rem; max-width: none; }
   .menu { display: inline-flex; }
 
   .nav { display: none; }
-  body.nav-open .nav { display: block; padding: 2.5rem 0 3rem; text-align: center; }
-  body.nav-open .content { display: none; }
+  .sidebar.nav-open .nav { display: block; padding: 2.5rem 0 3rem; text-align: center; }
+  .sidebar.nav-open + .content { display: none; }
 
   .nav ul { gap: 0.25rem; }
   .nav a { padding: 0.5rem 1rem; font-size: 1.125rem; }
