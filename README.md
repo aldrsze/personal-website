@@ -1,6 +1,6 @@
 # aldrsze — personal website
 
-A personal portfolio featuring projects, academic writing, photos, hardware, certificates, and GitHub activity. Built with Next.js, React, TypeScript, MDX, and custom CSS.
+My personal portfolio featuring projects, academic writing, photos, hardware, certificates, and GitHub activity. Built with Next.js, React, TypeScript, MDX, and custom CSS.
 
 ## Run locally
 
