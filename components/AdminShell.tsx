@@ -103,7 +103,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                 </Link>
               </li>
             ))}
-            <li><Link href="/">view site</Link></li>
+            <li><Link href="/" target="_blank" rel="noopener noreferrer">view site</Link></li>
           </ul>
           <button type="button" className="logout" onClick={logout}>log out</button>
         </nav>
