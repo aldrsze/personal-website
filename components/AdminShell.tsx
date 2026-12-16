@@ -76,7 +76,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   return (
     <>
       <a className="skip" href="#main">skip to content</a>
-      <header className="sidebar">
+      <header className={open ? 'sidebar nav-open' : 'sidebar'}>
         <div className="bar">
           <button
             type="button"

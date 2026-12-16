@@ -253,7 +253,7 @@ footer p { margin: 0 0 0.4rem; max-width: none; }
   .sidebar.nav-open + .content { display: none; }
 
   .nav ul { gap: 0.25rem; }
-  .nav a { padding: 0.5rem 1rem; font-size: 1.125rem; }
+  .nav a, .logout { padding: 0.5rem 1rem; font-size: 1.125rem; }
 
   main { padding: 2rem 1.25rem; }
   footer { padding: 1.5rem 1.25rem 2rem; }
