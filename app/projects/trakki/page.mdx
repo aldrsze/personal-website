@@ -1,72 +1,50 @@
 [github.com/aldrsze/Trakki](https://github.com/aldrsze/Trakki)
 
-# Trakki - Personal Finance Tracker
+# Trakki
 
-Trakki is a Python-based desktop application built with Tkinter that helps you effortlessly track your income, expenses, and savings goals. It also features a built-in AI Financial Coach powered by the Groq API to provide personalized financial insights and advice.
+Trakki is a desktop finance tracker built with Python and Tkinter. You can record income and expenses, set savings goals, and view charts of your money. It also has an AI Financial Coach that uses the Groq API to give advice based on your data.
 
-## Presentation
+![Trakki screenshot](https://raw.githubusercontent.com/aldrsze/Trakki/HEAD/res/screenshot-1.jpg)
 
-![Screenshot 1](https://raw.githubusercontent.com/aldrsze/Trakki/HEAD/res/screenshot-1.jpg)
+## Links
 
-## Technologies
+- [Source code](https://github.com/aldrsze/Trakki)
 
-* **Python 3.x:** Core programming language.
-* **Tkinter:** GUI framework for the desktop interface.
-* **Matplotlib:** Data visualization for the financial dashboard.
-* **Groq API:** Powers the AI Financial Coach for intelligent analysis.
-* **Requests:** For handling API communication.
+## Built with
+
+- **Language:** Python 3
+- **UI:** Tkinter
+- **Charts:** Matplotlib
+- **AI:** Groq API with the `requests` library
 
 ## Features
 
-* **Dashboard & Analytics:** View your current balance, total income, expenses, and savings at a glance with visual charts.
-* **Expense & Income Tracking:** Add, edit, and remove transactions to keep your finances up to date.
-* **Savings Goals:** Set savings goals, track your progress, and manage funds dedicated to specific items.
-* **AI Financial Coach:** Chat with a built-in AI assistant that analyzes your current financial data and provides actionable, personalized advice in English and Tagalog.
-* **Transaction History:** Review all your past financial activities in a clean table view.
+- **Dashboard:** Shows balance, income, expenses, and savings with charts.
+- **Transactions:** Add, edit, and remove income and expense entries.
+- **Savings goals:** Set a goal, add funds, and track progress.
+- **AI coach:** Chat with an assistant that reads your financial data and replies in English or Tagalog.
+- **History:** View all past transactions in a table.
 
-## How I built it
+## How I made it
 
-Trakki was developed as a modular desktop application using Python's Tkinter. The architecture is designed to separate the graphical interface (`gui/`) from the core application logic and data models (`logic/`). 
+I split the code into `gui/` for the Tkinter screens and `logic/` for data handling. That kept the interface code from mixing with the calculations.
 
-I integrated `matplotlib` directly into the Tkinter main loop to provide real-time updates to the dashboard charts. For the AI component, I implemented a robust integration with the Groq API, ensuring that the financial coach has enough context from the user's data to provide meaningful, personalized advice.
+Matplotlib charts are embedded directly in the Tkinter window and update when data changes. For the AI coach, I built a Groq API request that includes a summary of the user's finances and a system prompt that keeps the replies focused on money advice.
 
 ## What I learned
 
-Building Trakki provided deep insights into:
-* **State Management in Tkinter:** Coordinating data across multiple views (Dashboard, Expenses, Savings) while keeping the UI responsive.
-* **Embedded Visualizations:** Learning how to integrate Matplotlib canvases into Tkinter widgets for a seamless user experience.
-* **API Integration & Prompting:** Crafting specific system prompts for the Groq API to ensure the AI remains focused on financial coaching and supports multi-lingual responses.
-* **Modular Project Structure:** Organizing a Python project with multiple directories to maintain clean and readable code.
+- **Tkinter state:** I learned to keep the Dashboard, Expenses, and Savings views in sync while keeping the window responsive.
+- **Charts inside Tkinter:** I learned to embed Matplotlib canvases in Tkinter widgets so the charts update with the data.
+- **Groq prompts:** I wrote a system prompt that keeps the coach focused on financial advice and lets it reply in English or Tagalog.
+- **Folder structure:** Splitting the project into `gui/` and `logic/` kept the code easier to read.
 
-## Future Enhancements
+## Run it
 
-* **Data Export:** Adding functionality to export financial summaries to CSV or PDF.
-* **Multi-Currency Support:** Allowing users to track transactions in different currencies with automatic conversion.
-* **Enhanced AI Insights:** Providing proactive alerts and more complex budgeting strategies.
-* **Dark Mode:** A toggleable dark theme for better visual comfort.
+```bash
+git clone https://github.com/aldrsze/Trakki
+cd Trakki
+pip install -r requirements.txt
+python main.py
+```
 
-## How to run the project
-
-### Prerequisites
-* Python 3.x installed on your system.
-
-### Installation & Setup
-
-1. **Download the Project**
-   Extract the project files into a single folder on your computer.
-
-2. **Install Dependencies**
-   Open your terminal/command prompt, navigate to the project folder, and run:
-   ```bash
-   pip install -r requirements.txt
-   ```
-   *Alternatively, on Windows, you can run `install_dependencies.bat`.*
-
-3. **Run the Application**
-   ```bash
-   python main.py
-   ```
-   The AI Coach works out of the box with no configuration needed.
-
----
--Aldrsze.
+On Windows, you can also run `install_dependencies.bat`. The AI coach works without extra setup.

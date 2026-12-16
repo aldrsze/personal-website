@@ -1,66 +1,63 @@
+[github.com/aldrsze/Clover-Ecommerce](https://github.com/aldrsze/Clover-Ecommerce)
+
 # Clover
 
-**Clover** is a modern, full-stack e-commerce application designed for a seamless shopping experience. Built with the PERN stack, it features a dynamic public storefront and a robust administrative dashboard for comprehensive business management.
+Clover is a full-stack e-commerce app. Customers can browse products and manage a cart, while admins can manage products, orders, customers, and messages from a dashboard.
 
-![Preview GIF](/assets/clover.gif)
-A short demo recording is included at `screenshots/Clover.mp4`.
+![Clover demo](/assets/clover.gif)
 
-## Technologies
+## Links
+
+- [Source code](https://github.com/aldrsze/Clover-Ecommerce)
+
+## Built with
 
 - **Frontend:** React 19, Vite, Lucide React, Recharts
-- **Backend:** Node.js, Express, Multer (for local image uploads)
-- **Database:** PostgreSQL (with `pg` driver)
-- **Authentication:** JSON Web Tokens (JWT), bcrypt
-- **AI Tools:** Gemini, Claude, GitHub Copilot
+- **Backend:** Node.js, Express, Multer
+- **Database:** PostgreSQL with `pg`
+- **Auth:** JWT and bcrypt
 
 ## Features
 
-- **Public Storefront:** Browse products by category, view detailed descriptions, and manage a shopping cart.
-- **Admin Dashboard:** Full CRUD operations for products, order management, customer tracking, and message handling.
-- **Authentication:** Secure login and registration for customers and a pre-configured admin account.
-- **Responsive Design:** Optimized for various devices using modern CSS.
-- **Data Persistence:** Relational data storage using PostgreSQL.
+- **Storefront:** Browse by category, read product details, and use a shopping cart.
+- **Admin dashboard:** Create, edit, and delete products, and manage orders, customers, and messages.
+- **Accounts:** Customer registration and login, plus a pre-configured admin account.
+- **Image uploads:** Product images are saved locally with Multer.
+- **Responsive layout:** Works on desktop and mobile.
 
-## How I built it
+## How I made it
 
-The project follows a decoupled architecture, separating the concerns of the user interface and the data layer:
-- **Architecture:** An MVC-inspired backend using CommonJS modules provides a RESTful API. The frontend is a modern React SPA using ES Modules and Vite for high-performance development.
-- **Workflow:** Leveraged AI tools (Gemini, Claude, Copilot) to accelerate development, specifically for generating boilerplate, debugging complex queries, and refining UI components.
-- **File Handling:** Implemented local storage for product images using `multer`, ensuring the app remains self-contained for local demonstrations.
+The app is split into two parts: a React single-page frontend and a REST API backend. The backend uses an MVC-style layout with CommonJS modules, and the frontend uses ES modules with Vite.
+
+I used AI tools (Gemini, Claude, Copilot) for boilerplate, debugging SQL queries, and polishing components. Product images are stored on the server with Multer so the demo can run without cloud storage.
 
 ## What I learned
 
-- **Full-Stack Integration:** Gained deep experience in connecting a React frontend with a Node.js/PostgreSQL backend, managing state across the entire stack.
-- **Database Design:** Developed skills in relational database modeling, including schema design and writing efficient SQL queries.
-- **Security Best Practices:** Implemented secure authentication workflows using JWTs and password hashing with bcrypt.
-- **AI-Assisted Development:** Refined the process of using Large Language Models to improve code quality and development speed.
+- **Connecting the stack:** I practiced sending data from React forms to an Express API and into PostgreSQL, then back to the UI.
+- **SQL basics:** I learned to design tables, use keys and relationships, and write queries for the app's data.
+- **Login security:** I learned how JWTs and bcrypt are used to keep sessions and passwords safe.
+- **AI tools:** Gemini, Claude, and Copilot helped with boilerplate, debugging queries, and refining UI. I learned how to use them to work faster and improve code quality.
 
-## Future Enhancements
+## Run it
 
-- **Payment Gateway:** Integrate Stripe or PayPal for real-world transaction processing.
-- **Email Notifications:** Automated order confirmations and marketing emails via SendGrid or AWS SES.
-- **Advanced Analytics:** Implement a more detailed admin dashboard with sales trends and customer behavior insights.
-- **Cloud Storage:** Transition from local file uploads to AWS S3 for better scalability.
+You need Node.js and PostgreSQL installed.
 
-## How to run the project
+1. Create the database and import the schema:
 
-### 1. Requirements
-- Node.js LTS
-- npm
-- PostgreSQL running locally
-
-### 2. Setup Database
-Create a PostgreSQL database named `clover_db` and import the schema:
 ```bash
 psql -U postgres -d clover_db -f clover_db.sql
 ```
 
-### 3. Backend Configuration
+2. Start the backend:
+
 ```bash
 cd backend
 npm install
+npm run dev
 ```
-Create a `.env` file in the `backend/` directory:
+
+3. Create `backend/.env`:
+
 ```env
 PORT=5000
 DB_USER=postgres
@@ -71,18 +68,17 @@ DB_PORT=5432
 JWT_SECRET=your_local_secret
 CORS_ALLOWED_ORIGINS=http://localhost:5173
 ```
-Run the backend: `npm run dev`
 
-### 4. Frontend Configuration
+4. Start the frontend:
+
 ```bash
 cd frontend
 npm install
+npm run dev
 ```
-Create a `.env` file in the `frontend/` directory:
+
+5. Create `frontend/.env`:
+
 ```env
 VITE_API_BASE_URL=http://localhost:5000/api
 ```
-Run the frontend: `npm run dev`
-
----
-Developed by **aldrsze**.

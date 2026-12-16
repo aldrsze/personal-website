@@ -1,71 +1,59 @@
+[github.com/aldrsze/vimply](https://github.com/aldrsze/vimply)
+
 # Vimply
 
-Learn Vim motions interactively — 30 chapters from the popular [Learn-Vim](https://github.com/iggredible/Learn-Vim) guide, an AI tutor powered by Groq, a searchable cheat sheet, and a polished W3Schools-style reading experience.
+Vimply teaches Vim motions in the browser. It has 30 chapters from the Learn-Vim guide, a searchable cheat sheet, and an AI tutor that knows which chapter you are reading.
 
-### Presentation
+![Vimply screenshot](/assets/vimply.jpg)
 
-![vimply screenshot](/assets/vimply.jpg)
+## Links
 
-### Technologies
+- [Source code](https://github.com/aldrsze/vimply)
+- [Learn-Vim](https://github.com/iggredible/Learn-Vim)
+- [Vim cheat sheet source](https://vim.rtorr.com/)
 
-- **Vite 8** — build tool
-- **React 19** — UI framework with `use()` Suspense-based data fetching
-- **TypeScript 6** — strict mode, `erasableSyntaxOnly`, `verbatimModuleSyntax`
-- **Tailwind CSS 4** — utility-first styling with `@tailwindcss/vite`
-- **react-router-dom v7** — client-side routing
-- **framer-motion v12** — page transitions and animations
-- **react-markdown v10** + **remark-gfm** + **rehype-highlight** — chapter rendering
-- **fuse.js v7** — client-side fuzzy search (Cmd+K)
-- **Groq API** (`llama-3.3-70b-versatile`) — AI chat tutor, proxied through a Vercel serverless function
-- **Vercel** — hosting and serverless functions
+## Built with
 
-### Features
+- **Frontend:** React 19, Vite, TypeScript, Tailwind CSS, react-router-dom
+- **Content:** react-markdown, remark-gfm, rehype-highlight
+- **Search:** Fuse.js
+- **AI tutor:** Groq API (`llama-3.3-70b-versatile`) through a serverless proxy
+- **Hosting:** Vercel
 
-- **30 Interactive Chapters**: Full Learn-Vim content organized into 4 parts (Prologue, Smart Way, Customize Vim, Vimscript), rendered with syntax-highlighted code blocks and "Try it Yourself" buttons that open a live browser-based Vim.
-- **AI Tutor**: Persistent chat bubble that understands the current chapter context — asks Groq's LLM via a secure serverless proxy.
-- **Cheat Sheet**: Searchable, categorized Vim command reference with jump-to-section navigation.
-- **Fuzzy Search**: Press `Cmd+K` / `Ctrl+K` to search across chapters, cheat sheet entries, and content.
-- **Dark Theme by Default**: Terminal-inspired dark theme with a light/dark toggle, persisted to `localStorage`.
+## Features
 
-### How I Built It
+- **30 chapters:** The full Learn-Vim content in 4 parts, with syntax highlighting and a "Try it Yourself" button that opens a live Vim editor.
+- **AI tutor:** A chat bubble that sends the current chapter as context to the Groq API.
+- **Cheat sheet:** Categorized Vim commands with jump links and search.
+- **Fuzzy search:** `Ctrl + K` searches chapters, cheat sheet entries, and content.
+- **Dark theme:** Dark by default, with a light toggle saved in `localStorage`.
 
-Content is loaded from 30 raw Markdown files committed directly into the repo (one-time copy from iggredible's Learn-Vim). At runtime, they're dynamically imported and preprocessed to rewrite relative links into router paths. The AI chat uses a Vite middleware plugin in dev (mimicking the Vercel serverless function) and a real `/api/chat` endpoint in production — the Groq API key never touches the client.
+## How I made it
 
-The architecture follows React 19 patterns (the `use()` hook for async data, Suspense boundaries) with a component tree split into pages, layouts, and reusable components. The reference page indexes a large cheatsheet structure with Fuse.js for instant client-side search. Routes use react-router-dom with lazy-loaded chapters via dynamic imports.
+The chapter text lives as 30 Markdown files copied into the repo. At import time, a small `prepare.ts` step rewrites relative links into router paths and finds code blocks before the text goes to `react-markdown`.
 
-### What I learned
+For the AI tutor, I wrote a Vite middleware plugin for development and a matching `/api/chat` function for production. Both call Groq, so the API key stays on the server. Routes are lazy-loaded, and Fuse.js handles search on the client.
 
-- **React 19 `use()` hook**: Integrating Suspense-based data fetching with dynamic imports for chapter content — simpler than `useEffect` + `useState` patterns, but requires careful error boundary placement.
-- **Vite + Vercel serverless proxy**: Running a custom middleware plugin in dev that mirrors the production serverless function avoids duplicating logic and keeps the API key server-side.
-- **Markdown in React at scale**: Preprocessing raw `.md` files at import time with a `prepare.ts` pipeline (link rewriting, code block detection) before feeding them to `react-markdown` gives full control over rendering without custom plugins.
-- **Dark-first theming without flash**: An inline script in `index.html` reads `localStorage` before React hydrates, preventing the FOUC (flash of unstyled content) that plagues CSS-only dark mode.
+## What I learned
 
-### Future Enhancements
+- **React 19 `use()`:** I used `use()` with Suspense and dynamic imports for chapter data. It was simpler than `useEffect` plus `useState`, but error boundaries need care.
+- **Match dev and production:** I wrote a Vite middleware plugin for dev that does the same thing as the production serverless function. The API key stays on the server.
+- **Preprocess the Markdown:** A `prepare.ts` step rewrites relative links and detects code blocks before `react-markdown` renders the text. That gave me more control than custom plugins.
+- **Stop the theme flash:** The inline script in `index.html` reads `localStorage` before React loads, so dark mode loads without a white flash.
 
-- [ ] Vim mode practice exercises with real-time feedback
-- [ ] Progress tracking (localStorage-based)
-- [ ] Speed-run mode (timed challenges)
-- [ ] Mobile-responsive chapter sidebar
-- [ ] Community-contributed exercises
+## Run it
 
-### How to Run the Project
-
-```sh
+```bash
 git clone https://github.com/aldrsze/vimply
 cd vimply
 npm install
-npm run dev        # start dev server (HMR at localhost:5173)
-npm run build      # typecheck then bundle
-npm run preview    # preview production build
-npm run lint       # run ESLint
+npm run dev
 ```
 
 To use the AI chat, create a `.env` file:
 
-```
+```env
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
----
-
-*Content sourced from [Learn-Vim](https://github.com/iggredible/Learn-Vim) by iggredible (CC BY-NC-SA 4.0). "Try it Yourself" links to [vimonlineeditor.com](https://vimonlineeditor.com). Reference cheat sheet adapted from [vim.rtorr.com](https://vim.rtorr.com/).*
+Content is from [Learn-Vim](https://github.com/iggredible/Learn-Vim) by iggredible (CC BY-NC-SA 4.0).
