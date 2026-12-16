@@ -10,7 +10,7 @@ export const site = {
     { label: 'linkedin', href: 'https://www.linkedin.com/in/jariel-aldrin-miguel-a-786771411' },
     { label: 'facebook', href: 'https://www.facebook.com/Aldrinxzz/' },
     { label: 'instagram', href: 'https://www.instagram.com/aldrsze/' },
-    { label: 'email', href: 'mailto:jariel.aldrin.alipao@gmail.com' },
+    { label: 'email', href: 'https://mail.google.com/mail/?view=cm&to=jariel.aldrin.alipao@gmail.com' },
   ],
 };
 
