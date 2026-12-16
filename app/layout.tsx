@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Sidebar from '@/components/Sidebar';
 import PageNav from '@/components/PageNav';
+import Shell from '@/components/Shell';
 
 export const metadata: Metadata = {
   title: 'aldrsze',
@@ -23,19 +24,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-theme="espresso">
       <body>
-        <a className="skip" href="#main">
-          skip to content
-        </a>
-        <Sidebar />
-        <div className="content">
-          <main id="main" tabIndex={-1}>
-            {children}
-            <PageNav />
-          </main>
-          <footer id="footer">
-            <p>© {new Date().getFullYear()} aldrsze</p>
-          </footer>
-        </div>
+        <Shell sidebar={<Sidebar />} pageNav={<PageNav />}>
+          {children}
+        </Shell>
       </body>
     </html>
   );
