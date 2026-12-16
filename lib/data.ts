@@ -5,9 +5,12 @@ export const site = {
     "I'm Aldrin, a sophomore BSIT student at Quezon City University in Metro Manila. I love building software, tinkering with Arch Linux and my dotfiles, using Vim motions, and making simple tools that just work.",
   ],
   links: [
-    { label: 'github', href: 'https://github.com/AldrinJariel' },
-    { label: 'linkedin', href: 'https://www.linkedin.com/in/aldrinjariel/' },
-    { label: 'email', href: 'mailto:aldrin@aldrinjariel.dev' },
+    { label: 'github', href: 'https://github.com/aldrsze' },
+    { label: 'dotfiles', href: 'https://github.com/aldrsze/dotfiles' },
+    { label: 'linkedin', href: 'https://www.linkedin.com/in/jariel-aldrin-miguel-a-786771411' },
+    { label: 'facebook', href: 'https://www.facebook.com/Aldrinxzz/' },
+    { label: 'instagram', href: 'https://www.instagram.com/aldrsze/' },
+    { label: 'email', href: 'mailto:jariel.aldrin.alipao@gmail.com' },
   ],
 };
 
