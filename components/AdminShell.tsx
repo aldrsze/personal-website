@@ -58,17 +58,35 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   if (status === 'out') {
     return (
       <main className="gate">
-        <form className="modal" onSubmit={login} aria-labelledby="login-title">
-          <h1 id="login-title">admin</h1>
-          <label className="field">
-            <span>password</span>
-            <input name="password" type="password" autoComplete="current-password" required autoFocus />
-          </label>
-          <button className="btn btn-block" disabled={busy}>
-            {busy ? 'checking…' : 'log in'}
-          </button>
-          {error && <p className="error" role="alert">{error}</p>}
-        </form>
+        <div style={{ position: 'relative', width: '100%', maxWidth: '20rem' }}>
+          <form className="modal" onSubmit={login} aria-labelledby="login-title">
+            <h1 id="login-title">admin</h1>
+            <label className="field">
+              <span>password</span>
+              <input name="password" type="password" autoComplete="current-password" required autoFocus />
+            </label>
+            <button className="btn btn-block" disabled={busy}>
+              {busy ? 'checking…' : 'log in'}
+            </button>
+            {error && <p className="error" role="alert">{error}</p>}
+          </form>
+          <Link
+            href="/"
+            className="meta"
+            style={{
+              position: 'absolute',
+              top: '100%',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              marginTop: '0.75rem',
+              padding: '0.5rem 0.75rem',
+              whiteSpace: 'nowrap',
+              textDecoration: 'none',
+            }}
+          >
+            ← go back to website
+          </Link>
+        </div>
       </main>
     );
   }
