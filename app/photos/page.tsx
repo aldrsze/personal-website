@@ -20,13 +20,13 @@ export default async function PhotosPage() {
   return (
     <>
       <h1>photos</h1>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '1rem', alignItems: 'center' }}>
+      <div className="photos-grid">
         {photos.map((photo) => (
           <figure key={photo.id} style={{ margin: 0 }}>
             <img
               src={photo.url}
               alt="Photo"
-              style={{ width: '100%', height: 'auto', display: 'block' }}
+              style={{ width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', display: 'block' }}
             />
           </figure>
         ))}

@@ -515,3 +515,15 @@ pre code {
   cursor: pointer;
 }
 .nav .logout:hover { color: var(--accent); }
+
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.25rem;
+}
+
+@media (min-width: 640px) {
+  .photos-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
