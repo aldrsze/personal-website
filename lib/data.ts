@@ -6,7 +6,6 @@ export const site = {
   ],
   links: [
     { label: 'github', href: 'https://github.com/aldrsze' },
-    { label: 'dotfiles', href: 'https://github.com/aldrsze/dotfiles' },
     { label: 'linkedin', href: 'https://www.linkedin.com/in/jariel-aldrin-miguel-a-786771411' },
     { label: 'facebook', href: 'https://www.facebook.com/Aldrinxzz/' },
     { label: 'instagram', href: 'https://www.instagram.com/aldrsze/' },

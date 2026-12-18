@@ -10,14 +10,30 @@ export default function HardwarePage() {
         <div>
           <dt>dotfiles</dt>
           <dd>
-            <a href="https://github.com/aldrsze/dotfiles" target="_blank" rel="noopener noreferrer">
-              aldrsze/dotfiles
+            <a href="https://github.com/aldrsze/linux-dotfiles" target="_blank" rel="noopener noreferrer">
+              aldrsze/linux-dotfiles
+            </a>
+            ,{' '}
+            <a href="https://github.com/aldrsze/windows-dotfiles" target="_blank" rel="noopener noreferrer">
+              aldrsze/windows-dotfiles
             </a>
           </dd>
         </div>
         <div>
           <dt>editing workflow</dt>
           <dd>Vim motions (proficient)</dd>
+        </div>
+        <div>
+          <dt>vim configs</dt>
+          <dd>
+            <a href="https://github.com/aldrsze/vim-config" target="_blank" rel="noopener noreferrer">
+              aldrsze/vim-config
+            </a>
+            ,{' '}
+            <a href="https://github.com/aldrsze/nvim-config" target="_blank" rel="noopener noreferrer">
+              aldrsze/nvim-config
+            </a>
+          </dd>
         </div>
         <div>
           <dt>laptop</dt>
