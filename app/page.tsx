@@ -47,6 +47,9 @@ export default function HomePage() {
       <section>
         <h2>github activity</h2>
         <GitHubGraph />
+        <p className="meta">
+          <Link href="/git-wrapped-2026">git wrapped 2026</Link>
+        </p>
       </section>
     </>
   );
