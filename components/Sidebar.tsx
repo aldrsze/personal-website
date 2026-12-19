@@ -76,7 +76,7 @@ export default function Sidebar() {
           aldrsze
         </Link>
 
-        <div className="theme-picker">
+        <div className="theme-picker theme-picker-bar">
           <select
             className="theme-select"
             aria-label="theme"
@@ -110,6 +110,21 @@ export default function Sidebar() {
           })}
         </ul>
       </nav>
+
+      <div className="theme-picker theme-picker-bottom">
+        <select
+          className="theme-select"
+          aria-label="theme"
+          value={theme}
+          onChange={(e) => handleThemeChange(e.target.value)}
+        >
+          {themes.map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </div>
     </header>
   );
 }
