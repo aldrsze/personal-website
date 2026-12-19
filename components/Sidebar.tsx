@@ -13,6 +13,7 @@ const links = [
   ['/tech-stack', 'tech stack'],
   ['/hardware', 'hardware'],
   ['/certificates', 'certificates'],
+  ['/links', 'links'],
   ['/contact', 'contact'],
 ];
 

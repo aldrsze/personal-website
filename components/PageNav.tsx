@@ -14,6 +14,7 @@ const topPages = [
   { href: '/tech-stack', label: 'tech stack' },
   { href: '/hardware', label: 'hardware' },
   { href: '/certificates', label: 'certificates' },
+  { href: '/links', label: 'links' },
   { href: '/contact', label: 'contact' },
 ];
 
