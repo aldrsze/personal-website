@@ -25,7 +25,6 @@ export default async function PhotosPage() {
           <figure key={photo.id} style={{ margin: 0 }}>
             <img
               src={photo.url}
-              alt="Photo"
               style={{ width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', display: 'block' }}
             />
           </figure>
