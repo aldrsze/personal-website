@@ -75,6 +75,21 @@ export default function Sidebar() {
         <Link className="brand" href="/" onClick={() => setOpen(false)}>
           aldrsze
         </Link>
+
+        <div className="theme-picker">
+          <select
+            className="theme-select"
+            aria-label="theme"
+            value={theme}
+            onChange={(e) => handleThemeChange(e.target.value)}
+          >
+            {themes.map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <nav className={`nav${open ? ' open' : ''}`} id="nav" aria-label="primary">
@@ -95,21 +110,6 @@ export default function Sidebar() {
           })}
         </ul>
       </nav>
-
-      <div className="theme-picker">
-        <select
-          className="theme-select"
-          aria-label="theme"
-          value={theme}
-          onChange={(e) => handleThemeChange(e.target.value)}
-        >
-          {themes.map(([value, label]) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-      </div>
     </header>
   );
 }
