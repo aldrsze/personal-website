@@ -31,9 +31,10 @@ npm run start
 | `/tech-stack` | Technologies and tools |
 | `/hardware` | Hardware |
 | `/certificates` | Certificates |
+| `/links` | Links |
 | `/contact` | Contact links |
 
-The sidebar adapts to mobile, and the previous/next page links also support the left and right arrow keys.
+The sidebar adapts to mobile and includes a theme picker dropdown; the previous/next page links also support the left and right arrow keys.
 
 ## Project structure
 
@@ -54,4 +55,4 @@ public/                  Static assets and certificate images
 - Edit individual project and academic-writing pages in their respective `.mdx` files under `app/`.
 - Edit other pages in their route's `page.tsx` file.
 - Add or replace static files under `public/`; reference them by their path from the site root.
-- Adjust design tokens and responsive styles in `app/globals.css`. The active theme is selected with the `data-theme` attribute on `<html>` in `app/layout.tsx`; available themes are `espresso`, `kanagawa`, `everforest`, `rose-pine`, and `alabaster`.
+- Adjust design tokens and responsive styles in `app/globals.css`. The active theme is selected with the `data-theme` attribute on `<html>` in `app/layout.tsx` (or via the sidebar theme picker); available themes are `espresso`, `kanagawa`, `everforest`, `rose-pine`, `alabaster`, and `gruvbox`.
