@@ -536,3 +536,26 @@ pre code {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+.theme-picker {
+  margin-top: 1.5rem;
+}
+
+.theme-select {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.25rem 0.4rem;
+  cursor: pointer;
+}
+
+.theme-select:hover,
+.theme-select:focus {
+  color: var(--accent);
+  border-color: var(--accent);
+  outline: none;
+}

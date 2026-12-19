@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const links = [
   ['/', 'home'],
@@ -17,9 +17,42 @@ const links = [
   ['/contact', 'contact'],
 ];
 
+const themes = [
+  ['gruvbox', 'gruvbox'],
+  ['kanagawa', 'kanagawa'],
+  ['everforest', 'everforest'],
+  ['rose-pine', 'rose pine'],
+  ['alabaster', 'alabaster'],
+  ['espresso', 'espresso'],
+  ['system', 'system'],
+];
+
 export default function Sidebar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState('gruvbox');
+
+  useEffect(() => {
+    const saved = localStorage.getItem('theme');
+    if (saved) {
+      setTheme(saved);
+      applyTheme(saved);
+    }
+  }, []);
+
+  function applyTheme(value: string) {
+    if (value === 'system') {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', value);
+    }
+  }
+
+  function handleThemeChange(value: string) {
+    setTheme(value);
+    localStorage.setItem('theme', value);
+    applyTheme(value);
+  }
 
   return (
     <header className={`sidebar${open ? ' nav-open' : ''}`} id="sidebar">
@@ -62,6 +95,21 @@ export default function Sidebar() {
           })}
         </ul>
       </nav>
+
+      <div className="theme-picker">
+        <select
+          className="theme-select"
+          aria-label="theme"
+          value={theme}
+          onChange={(e) => handleThemeChange(e.target.value)}
+        >
+          {themes.map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </div>
     </header>
   );
 }
