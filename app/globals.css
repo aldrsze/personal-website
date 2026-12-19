@@ -72,9 +72,18 @@
   --accent: #9c4221;
 }
 
+[data-theme="gruvbox"] {
+  color-scheme: dark;
+  --bg: #282828;
+  --fg: #ebdbb2;
+  --muted: #a89984;
+  --rule: #3c3836;
+  --accent: #8ec07c;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-size: 112.5%; }
 
 body {
   margin: 0;
