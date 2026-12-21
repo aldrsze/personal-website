@@ -125,7 +125,6 @@ export default function AdminPhotos() {
                 style={{
                   width: '100%',
                   borderRadius: 0,
-                  borderTop: '1px solid var(--rule)',
                 }}
               >
                 delete
