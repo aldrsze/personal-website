@@ -1,32 +1,27 @@
-import { supabase } from '@/lib/supabase';
+const CDN = 'https://cdn-bucket.aldrinjariel.dev/certs/';
 
-export const dynamic = 'force-dynamic';
+const certs = [
+  ['python-essentials-1.png', 'Python Essentials 1'],
+  ['QCU-apollo-2026.png', "QCU - Apollo 2026: Blueprint of Insights, IT Let's Launch!"],
+  ['java-basic.png', 'HackerRank - Java Basic'],
+  ['ai-ready-asean.png', 'Hour of Code: AI Ready Asean'],
+];
 
-export default async function CertificatesPage() {
-  const { data: certs } = await supabase
-    .from('certificates')
-    .select('id, name, image_url')
-    .order('created_at', { ascending: true });
-
-  if (!certs || certs.length === 0) {
-    return (
-      <>
-        <h1>certificates</h1>
-        <p>I don&apos;t have any certificates yet :)</p>
-      </>
+export default function CertificatesPage() {
+  const items = [];
+  for (let i = 0; i < certs.length; i++) {
+    const href = CDN + certs[i][0];
+    items.push(
+      <li key={href}>
+        <a href={href}>{certs[i][1]}</a>
+      </li>
     );
   }
 
   return (
     <>
       <h1>certificates</h1>
-      <ul className="plain">
-        {certs.map((cert) => (
-          <li key={cert.id}>
-            <a href={cert.image_url}>{cert.name}</a>
-          </li>
-        ))}
-      </ul>
+      <ul className="plain">{items}</ul>
     </>
   );
 }
