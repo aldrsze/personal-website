@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Set up `.env.local` with `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `ADMIN_PASSWORD` for `/photos` and `/admin`. To create and run a production build:
+Open [http://localhost:3000](http://localhost:3000). Set up `.env.local` with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` for `/photos` and `/certificates`. To create and run a production build:
 
 ```sh
 npm run build
@@ -26,7 +26,6 @@ npm run start
 | `/projects` | Project index and individual project pages |
 | `/academic-writings` | Writing index and individual papers |
 | `/photos` | Responsive photo gallery backed by Supabase |
-| `/admin` | Password-protected admin dashboard (photo uploads & management) |
 | `/git-wrapped-2026` | Git Wrapped |
 | `/tech-stack` | Technologies and tools |
 | `/hardware` | Hardware |

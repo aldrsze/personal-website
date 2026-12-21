@@ -291,7 +291,7 @@ footer p { margin: 0 0 0.4rem; max-width: none; }
   .sidebar.nav-open + .content { display: none; }
 
   .nav ul { gap: 0.25rem; }
-  .nav a, .logout { padding: 0.5rem 1rem; font-size: 1.125rem; }
+  .nav a { padding: 0.5rem 1rem; font-size: 1.125rem; }
 
   main { padding: 2rem 1.25rem; }
   footer { padding: 1.5rem 1.25rem 2rem; }
@@ -495,64 +495,6 @@ pre code {
 .page-nav a:hover {
   color: var(--fg);
 }
-
-/* ---------- admin ---------- */
-.gate {
-  position: fixed;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
-  background: var(--bg);
-}
-.modal {
-  width: min(100%, 20rem);
-  padding: 2rem 1.5rem;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-}
-.modal h1 { font-family: var(--font-mono); font-size: 0.875rem; }
-
-.field { display: grid; gap: 0.35rem; margin-bottom: 0.75rem; }
-.field span { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); }
-.field input {
-  width: 100%;
-  min-width: 0;
-  padding: 0.5rem 0.6rem;
-  font: inherit;
-  font-size: 1rem;
-  color: var(--fg);
-  background: transparent;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-}
-
-.btn {
-  padding: 0.4rem 0.8rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  background: transparent;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  cursor: pointer;
-}
-.btn:hover { color: var(--accent); border-color: var(--accent); }
-.btn:disabled { opacity: 0.5; cursor: default; }
-.btn-block { width: 100%; }
-.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
-.error { margin: 0.75rem 0 0; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); }
-
-.nav .logout {
-  margin-top: 1.25rem;
-  padding: 0;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  color: var(--muted);
-  background: none;
-  border: 0;
-  cursor: pointer;
-}
-.nav .logout:hover { color: var(--accent); }
 
 .photos-grid {
   display: grid;
