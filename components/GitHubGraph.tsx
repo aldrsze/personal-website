@@ -10,7 +10,9 @@ export default function GitHubGraph() {
     s.id = 'gh-contrib-script';
     s.src = '/js/github-contrib.js';
     document.body.appendChild(s);
-    return () => s.remove();
+    return () => {
+      s.remove();
+    };
   }, []);
 
   return <div id="gh-graph" />;

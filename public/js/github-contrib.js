@@ -7,7 +7,6 @@
   if (!user) return;
 
   var CACHE_KEY = "gh_contrib_" + user;
-  var CACHE_TTL = 3600 * 1000; // 1 hour
 
   function el(tag, props, kids) {
     var n = document.createElement(tag);
@@ -136,27 +135,24 @@
     }
   } catch (e) {}
 
-  // Fetch fresh data if needed
-  var shouldFetch = !cached || (Date.now() - cached.time > CACHE_TTL);
-  if (shouldFetch) {
-    var api = "https://github-contributions-api.jogruber.de/v4/" + encodeURIComponent(user) + "?y=last";
-    fetch(api)
-      .then(function (res) {
-        if (!res.ok) throw new Error("API error " + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        if (renderGraph(data)) {
-          try {
-            localStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), data: data }));
-          } catch (e) {}
-        }
-      })
-      .catch(function () {
-        if (!cached) {
-          // Keep fallback link visible
-          host.innerHTML = '<p class="gh-msg"><a href="https://github.com/' + encodeURIComponent(user) + '" target="_blank" rel="noopener">View GitHub activity on github.com</a></p>';
-        }
-      });
-  }
+  // Refresh after showing any cached graph.
+  var api = "https://github-contributions-api.jogruber.de/v4/" + encodeURIComponent(user) + "?y=last";
+  fetch(api, { cache: "no-store" })
+    .then(function (res) {
+      if (!res.ok) throw new Error("API error " + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      if (renderGraph(data)) {
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ data: data }));
+        } catch (e) {}
+      }
+    })
+    .catch(function () {
+      if (!cached) {
+        // Keep fallback link visible
+        host.innerHTML = '<p class="gh-msg"><a href="https://github.com/' + encodeURIComponent(user) + '" target="_blank" rel="noopener">View GitHub activity on github.com</a></p>';
+      }
+    });
 })();
