@@ -21,20 +21,6 @@ export const projects = [
     tags: ['c#', 'asp.net', 'mysql'],
   },
   {
-    title: 'Vimply',
-    href: '/projects/vimply',
-    meta: '2026',
-    desc: 'Learn Vim motions interactively — 30 chapters from Learn-Vim, an AI tutor powered by Groq, a searchable cheat sheet, and a W3Schools-style reading experience.',
-    tags: ['web', 'vim', 'groq'],
-  },
-  {
-    title: 'Voicio',
-    href: '/projects/voicio',
-    meta: '2026',
-    desc: 'Fast, minimalist, and modular Text-to-Speech (TTS) application on a hybrid architecture combining lightweight browser storage with stateless FastAPI backend endpoints.',
-    tags: ['python', 'fastapi', 'tts'],
-  },
-  {
     title: 'SmartStock-IMS',
     href: '/projects/smartstock-ims',
     meta: '2026',
