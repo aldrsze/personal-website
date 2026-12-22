@@ -8,12 +8,18 @@
   --rule: #dcdad2;
   --accent: #b4432b;
 
-  /* system fonts only: zero font requests, zero layout shift */
-  --font-text: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --font-text: "Allo", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
 
   --measure: 62ch;
   --sidebar: 13rem;
+}
+
+@font-face {
+  font-family: "Allo";
+  src: url("/fonts/AlloVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
 }
 
 @media (prefers-color-scheme: dark) {
