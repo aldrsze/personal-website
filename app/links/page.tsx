@@ -1,5 +1,6 @@
 // app/links/page.tsx
-import { MDXRemote } from 'next-mdx-remote/rsc'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 
 export const revalidate = 3600 // refresh hourly
 
@@ -8,5 +9,6 @@ export default async function LinksPage() {
     'https://raw.githubusercontent.com/aldrsze/links/main/README.md'
   )
   const source = await res.text()
-  return <MDXRemote source={source} />
+  // react-markdown parses to JSX without eval, so it runs on Workers.
+  return <ReactMarkdown remarkPlugins={[remarkGfm]}>{source}</ReactMarkdown>
 }
