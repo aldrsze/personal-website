@@ -3,6 +3,7 @@ import { bindings, defineConfig, defineWorker } from "cf/config";
 export default defineConfig({
   worker: defineWorker({
     name: "personal-website",
+    domains: ["aldrinjariel.dev", "www.aldrinjariel.dev"],
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-22",
     assets: {
